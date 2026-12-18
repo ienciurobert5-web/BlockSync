@@ -1,6 +1,6 @@
 # BlockSync
 
-BlockSync is a Windows companion application for [BlockHost](https://github.com/ienciurobert5-web) servers. It helps Minecraft clients install the mods required by a supported server, reducing the need to manage mod files manually.
+BlockSync is a Windows companion application for [BlockHost](https://github.com/ienciurobert5-web/BlockHost) servers. It helps Minecraft clients install the mods required by a supported server, reducing the need to manage mod files manually.
 
 ## How it works
 
@@ -49,3 +49,8 @@ If you find a bug, please open an issue in this repository and include:
 - A description of what happened and any relevant error messages
 
 Do not include passwords, access tokens, or other private information in issue reports.
+
+## Related projects
+
+- [BlockHost](https://github.com/ienciurobert5-web/BlockHost) — Windows desktop application for creating and managing Minecraft servers.
+- [BlockSync](https://github.com/ienciurobert5-web/BlockSync) — companion application for synchronizing Minecraft client mods with supported servers.
