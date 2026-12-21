@@ -77,6 +77,7 @@ namespace BlockSync.Detection
             return instances;
         }
 
+
         private static bool IsMinecraftProcess(string commandLine)
         {
             return commandLine.Contains(
@@ -89,8 +90,13 @@ namespace BlockSync.Detection
                    ||
                    commandLine.Contains(
                        "net.fabricmc.loader.impl.launch.knot.KnotClient",
+                       StringComparison.OrdinalIgnoreCase)
+                   ||
+                   commandLine.Contains(
+                       "cpw.mods.bootstraplauncher.BootstrapLauncher",
                        StringComparison.OrdinalIgnoreCase);
         }
+
 
         private static bool IsModrinthProcess(ProcessEntry process)
         {

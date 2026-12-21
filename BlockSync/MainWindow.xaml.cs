@@ -617,8 +617,9 @@ namespace BlockSync
         }
 
 
+
         private void OnBridgeMessageReceived(
-    System.Text.Json.JsonElement message)
+            System.Text.Json.JsonElement message)
         {
             if (!message.TryGetProperty("type", out var typeElement))
                 return;
@@ -648,6 +649,19 @@ namespace BlockSync
             if (string.IsNullOrWhiteSpace(manifestJson))
                 return;
 
+            // Identify the exact Minecraft process.
+            if (!message.TryGetProperty("processId", out var processIdElement) ||
+                !processIdElement.TryGetInt32(out int processId))
+            {
+                StatusText.Dispatcher.Invoke(() =>
+                {
+                    StatusText.Text =
+                        "Manifest received, but Minecraft process ID is missing or invalid.";
+                });
+
+                return;
+            }
+
             Dispatcher.InvokeAsync(async () =>
             {
                 try
@@ -664,13 +678,14 @@ namespace BlockSync
                         processDetector.DetectMinecraftInstances();
 
                     pendingInstance = detectedInstances
-                        .Where(x => !string.IsNullOrWhiteSpace(x.GameDirectory))
-                        .FirstOrDefault();
+                        .FirstOrDefault(x => x.ProcessId == processId &&
+                            !string.IsNullOrWhiteSpace(x.GameDirectory));
 
                     if (pendingInstance == null)
                     {
                         StatusText.Text =
-                            "Manifest received, but no Minecraft instance directory was detected.";
+                            $"Manifest received, but Minecraft process {processId} was not detected.";
+
                         return;
                     }
 
@@ -699,6 +714,7 @@ namespace BlockSync
                 }
             });
         }
+
 
         private async Task StageApprovedModsAsync()
         {
