@@ -1,0 +1,30 @@
+﻿<Window x:Class="BlockSync.CompletionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BlockSync"
+        Icon="Assets/BlockSync.ico"
+        Width="340"
+        Height="150"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#111318"
+        Foreground="White"
+        ShowInTaskbar="True">
+
+    <StackPanel Margin="20"
+                VerticalAlignment="Center">
+
+        <TextBlock Text="Mods are applied!"
+                   FontSize="17"
+                   FontWeight="SemiBold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,18"/>
+
+        <Button Content="Launch Minecraft"
+                Height="36"
+                Background="#3478F6"
+                Foreground="White"
+                BorderThickness="0"
+                Click="LaunchMinecraft_Click"/>
+    </StackPanel>
+</Window>
